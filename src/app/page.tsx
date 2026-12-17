@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
+import { CinematicOpening } from "@/components/experience/cinematic-opening";
 import { CustomCursor } from "@/components/experience/custom-cursor";
 import { ImmersiveHeroVisual } from "@/components/experience/immersive-hero-visual";
 import { KineticTitle } from "@/components/experience/kinetic-title";
 import { SoundControl } from "@/components/experience/sound-control";
 import { TechnicalPlayground } from "@/components/experience/technical-playground";
-import { ScrollReveal } from "@/components/motion/scroll-reveal";
+import { HomeScrollStory } from "@/components/motion/home-scroll-story";
 import { ProjectCard } from "@/components/work/project-card";
+import { ProjectGrid } from "@/components/work/project-grid";
 import {
   independentProjects,
   professionalProjects,
@@ -15,6 +17,8 @@ import {
 export default function Home() {
   return (
     <main>
+      <CinematicOpening />
+      <HomeScrollStory>
       <section className="hero page-gutter" aria-labelledby="hero-title">
         <ImmersiveHeroVisual />
 
@@ -73,7 +77,7 @@ export default function Home() {
         className="intro-section page-gutter"
         aria-labelledby="intro-title"
       >
-        <ScrollReveal className="intro-section__inner content-width">
+        <div className="intro-section__inner content-width">
           <p className="eyebrow intro-section__label">
             <span>01</span>
             <span className="eyebrow-rule" aria-hidden="true" />
@@ -104,91 +108,6 @@ export default function Home() {
               </Link>
             </div>
           </div>
-        </ScrollReveal>
-      </section>
-
-      <section
-        aria-labelledby="professional-preview-title"
-        className="home-work-section home-work-section--professional page-gutter"
-      >
-        <div className="content-width">
-          <div className="home-section-heading">
-            <p className="eyebrow">
-              <span>02</span>
-              <span className="eyebrow-rule" aria-hidden="true" />
-              Meta Logix / Sep 2024 – Present
-            </p>
-            <div className="home-section-heading__row">
-              <div>
-                <h2 id="professional-preview-title">Professional work</h2>
-                <p>
-                  Client projects, built with the front-end teams at Meta
-                  Logix.
-                </p>
-              </div>
-              <Link
-                className="text-link"
-                data-interface-sound
-                href="/work#professional-work"
-              >
-                All six projects
-                <ArrowUpRight aria-hidden="true" size={16} />
-              </Link>
-            </div>
-          </div>
-
-          <div className="project-grid project-grid--home-professional">
-            {professionalProjects.map((project, index) => (
-              <ProjectCard
-                featured={index === 0}
-                index={index}
-                key={project.slug}
-                project={project}
-              />
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section
-        aria-labelledby="independent-preview-title"
-        className="home-work-section home-work-section--independent page-gutter"
-      >
-        <div className="content-width">
-          <div className="home-section-heading">
-            <p className="eyebrow">
-              <span>03</span>
-              <span className="eyebrow-rule" aria-hidden="true" />
-              Self-initiated / portfolio demos
-            </p>
-            <div className="home-section-heading__row">
-              <div>
-                <h2 id="independent-preview-title">Independent projects</h2>
-                <p>
-                  Personal explorations, separate from professional client
-                  work.
-                </p>
-              </div>
-              <Link
-                className="text-link"
-                data-interface-sound
-                href="/work#independent-projects"
-              >
-                All five projects
-                <ArrowUpRight aria-hidden="true" size={16} />
-              </Link>
-            </div>
-          </div>
-
-          <div className="project-grid project-grid--home-independent">
-            {independentProjects.map((project, index) => (
-              <ProjectCard
-                index={professionalProjects.length + index}
-                key={project.slug}
-                project={project}
-              />
-            ))}
-          </div>
         </div>
       </section>
 
@@ -199,7 +118,7 @@ export default function Home() {
         <div className="content-width capabilities-section__inner">
           <div className="capabilities-section__heading">
             <p className="eyebrow">
-              <span>04</span>
+              <span>02</span>
               <span className="eyebrow-rule" aria-hidden="true" />
               Tools & practice
             </p>
@@ -237,7 +156,7 @@ export default function Home() {
         <div className="content-width">
           <div className="home-section-heading playground-section__heading">
             <p className="eyebrow">
-              <span>05</span>
+              <span>03</span>
               <span className="eyebrow-rule" aria-hidden="true" />
               Small experiments
             </p>
@@ -251,6 +170,94 @@ export default function Home() {
             </div>
           </div>
           <TechnicalPlayground />
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="professional-preview-title"
+        className="home-work-section home-work-section--professional page-gutter"
+      >
+        <span aria-hidden="true" className="work-threshold" />
+        <div className="content-width">
+          <div className="home-section-heading">
+            <p className="eyebrow">
+              <span>04</span>
+              <span className="eyebrow-rule" aria-hidden="true" />
+              Meta Logix / Sep 2024 – Present
+            </p>
+            <div className="home-section-heading__row">
+              <div>
+                <h2 id="professional-preview-title">Professional work</h2>
+                <p>
+                  Client projects, built with the front-end teams at Meta
+                  Logix.
+                </p>
+              </div>
+              <Link
+                className="text-link"
+                data-interface-sound
+                href="/work#professional-work"
+              >
+                All six projects
+                <ArrowUpRight aria-hidden="true" size={16} />
+              </Link>
+            </div>
+          </div>
+
+          <ProjectGrid className="project-grid project-grid--editorial project-grid--home-professional">
+            {professionalProjects.slice(0, 3).map((project, index) => (
+              <ProjectCard
+                featured={index === 0}
+                columns={2}
+                index={index}
+                key={project.slug}
+                project={project}
+              />
+            ))}
+          </ProjectGrid>
+        </div>
+      </section>
+
+      <section
+        aria-labelledby="independent-preview-title"
+        className="home-work-section home-work-section--independent page-gutter"
+      >
+        <div className="content-width">
+          <div className="home-section-heading">
+            <p className="eyebrow">
+              <span>05</span>
+              <span className="eyebrow-rule" aria-hidden="true" />
+              Self-initiated / portfolio demos
+            </p>
+            <div className="home-section-heading__row">
+              <div>
+                <h2 id="independent-preview-title">Independent projects</h2>
+                <p>
+                  Personal explorations, separate from professional client
+                  work.
+                </p>
+              </div>
+              <Link
+                className="text-link"
+                data-interface-sound
+                href="/work#independent-projects"
+              >
+                All five projects
+                <ArrowUpRight aria-hidden="true" size={16} />
+              </Link>
+            </div>
+          </div>
+
+          <ProjectGrid className="project-grid project-grid--editorial project-grid--home-independent">
+            {independentProjects.slice(0, 2).map((project, index) => (
+              <ProjectCard
+                index={professionalProjects.length + index}
+                columns={2}
+                key={project.slug}
+                project={project}
+              />
+            ))}
+          </ProjectGrid>
         </div>
       </section>
 
@@ -311,6 +318,7 @@ export default function Home() {
         </div>
       </section>
       <CustomCursor />
+      </HomeScrollStory>
     </main>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { prefersReducedMotion } from "@/lib/motion/preferences";
 
 type CursorMode = "interactive" | "text" | "default";
 
@@ -16,9 +17,8 @@ export function CustomCursor() {
     const reducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)",
     );
-
     const updateEnabled = () => {
-      setEnabled(finePointer.matches && !reducedMotion.matches);
+      setEnabled(finePointer.matches && !prefersReducedMotion());
     };
 
     updateEnabled();

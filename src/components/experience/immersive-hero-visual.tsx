@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import type { ComponentType } from "react";
 import { HeroVisual } from "@/components/experience/hero-visual";
+import { prefersReducedMotion } from "@/lib/motion/preferences";
 
 type MetallicSceneProps = {
   onReady: () => void;
@@ -57,7 +58,7 @@ export function ImmersiveHeroVisual() {
     const updateSceneAvailability = () => {
       const eligible =
         viewport.matches &&
-        !reducedMotion.matches &&
+        !prefersReducedMotion() &&
         !isLowCapabilityDevice();
       if (eligible && webglAvailable === null) {
         webglAvailable = canRenderWebGL();

@@ -11,6 +11,7 @@ type ProjectCardProps = {
   project: Project;
   index: number;
   featured?: boolean;
+  columns?: 2 | 3;
 };
 
 function ProjectArtwork({ index }: { index: number }) {
@@ -76,12 +77,14 @@ export function ProjectCard({
   project,
   index,
   featured = false,
+  columns = 2,
 }: ProjectCardProps) {
   const screenshot = project.screenshots?.[0];
+  const projectNumber = String(index + 1).padStart(2, "0");
 
   return (
     <article
-      className={`project-card${featured ? " project-card--featured" : ""}`}
+      className={`project-card project-card--editorial${featured ? " project-card--featured" : ""}`}
       style={{ "--project-index": index } as CSSProperties}
     >
       <Link
@@ -100,7 +103,13 @@ export function ProjectCard({
               alt={screenshot.alt}
               className="project-artwork__image"
               height={screenshot.height}
-              sizes="(max-width: 760px) calc(100vw - 3rem), (max-width: 1200px) 45vw, 35vw"
+              sizes={
+                featured
+                  ? "(max-width: 760px) calc(100vw - 2.5rem), (max-width: 1200px) 48vw, 42vw"
+                  : columns === 2
+                    ? "(max-width: 760px) calc(100vw - 2.5rem), (max-width: 1200px) 46vw, 44vw"
+                    : "(max-width: 760px) calc(100vw - 2.5rem), (max-width: 900px) 46vw, 30vw"
+              }
               src={screenshot.src}
               width={screenshot.width}
             />
@@ -110,6 +119,9 @@ export function ProjectCard({
         )}
         <div className="project-card__body">
           <div className="project-card__eyebrow">
+            <span className="project-card__number" aria-hidden="true">
+              {projectNumber}
+            </span>
             <span>{getProjectCategoryLabel(project.category)}</span>
             {featured && <span className="project-card__flag">Main project</span>}
           </div>

@@ -5,6 +5,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { motionTokens } from "@/lib/motion/tokens";
 
 const navigation = [
   { href: "/work", label: "Work" },
@@ -110,7 +111,10 @@ function SiteHeaderContent({ pathname }: { pathname: string }) {
               exit={{ opacity: 0, y: -8 }}
               id="mobile-navigation"
               initial={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
+              transition={{
+                duration: motionTokens.duration.fast,
+                ease: motionTokens.easing.motion,
+              }}
             >
               {navigation.map((item, index) => {
                 const current = isCurrentRoute(pathname, item.href);

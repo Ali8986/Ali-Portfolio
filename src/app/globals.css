@@ -9,6 +9,14 @@
   --color-muted: #a4aaa2;
   --color-faint: #69716b;
   --color-line: rgb(241 242 234 / 13%);
+  --motion-duration-instant: 160ms;
+  --motion-duration-fast: 180ms;
+  --motion-duration-normal: 320ms;
+  --motion-duration-slow: 800ms;
+  --motion-duration-cinematic: 1100ms;
+  --motion-duration-hover: 200ms;
+  --motion-duration-featured: 450ms;
+  --motion-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
   --font-display: "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
   --font-body: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-editorial: "Iowan Old Style", "Baskerville", "Times New Roman", serif;
@@ -35,7 +43,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  transition: color 180ms ease;
+  transition: color var(--motion-duration-fast) ease;
 }
 
 .sound-control__button svg {
@@ -128,7 +136,7 @@ button {
   color: var(--color-obsidian);
   font-size: 0.875rem;
   font-weight: 650;
-  transition: transform 160ms ease;
+  transition: transform var(--motion-duration-instant) ease;
 }
 
 .skip-link:focus {
@@ -215,7 +223,7 @@ button {
   align-items: center;
   color: var(--color-muted);
   font-size: 0.79rem;
-  transition: color 180ms ease;
+  transition: color var(--motion-duration-fast) ease;
 }
 
 .nav-link::after {
@@ -228,7 +236,7 @@ button {
   transform-origin: left center;
   background: var(--color-lime);
   content: "";
-  transition: transform 180ms ease;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-standard);
 }
 
 .nav-link:hover,
@@ -255,7 +263,7 @@ button {
 
 .resume-link svg {
   color: var(--color-lime);
-  transition: transform 180ms ease;
+  transition: transform var(--motion-duration-fast) var(--motion-ease-standard);
 }
 
 .resume-link:hover svg,
@@ -350,6 +358,90 @@ button {
   content: "";
 }
 
+.cinematic-opening {
+  position: fixed;
+  z-index: 90;
+  inset: 0;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 44%, rgb(196 255 59 / 4%), transparent 48%),
+    var(--color-obsidian);
+  pointer-events: none;
+}
+
+.cinematic-opening__identity {
+  display: flex;
+  width: min(30rem, calc(100% - 3rem));
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.cinematic-opening__wordmark {
+  color: var(--color-warm-white);
+  font-family: var(--font-display);
+  font-size: clamp(2.5rem, 8vw, 5.25rem);
+  font-weight: 650;
+  letter-spacing: -0.075em;
+  line-height: 0.9;
+}
+
+.cinematic-opening__descriptor {
+  margin-top: 1rem;
+  color: var(--color-muted);
+  font-family: var(--font-editorial);
+  font-size: clamp(0.9rem, 2vw, 1.05rem);
+  font-style: italic;
+}
+
+.cinematic-opening__progress {
+  width: 100%;
+  height: 1px;
+  margin-top: 2rem;
+  background: var(--color-lime);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.cinematic-opening__skip {
+  position: absolute;
+  right: var(--page-gutter);
+  bottom: max(2rem, env(safe-area-inset-bottom));
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0;
+  border: 0;
+  background: transparent;
+  color: var(--color-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.67rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  pointer-events: auto;
+  transition: color var(--motion-duration-fast) ease;
+}
+
+.cinematic-opening__skip svg {
+  color: var(--color-lime);
+}
+
+.cinematic-opening__skip:hover {
+  color: var(--color-warm-white);
+}
+
+.cinematic-opening__skip:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 5px;
+}
+
 .hero__content {
   position: relative;
   z-index: 2;
@@ -426,16 +518,16 @@ button {
   letter-spacing: 0.045em;
   text-transform: uppercase;
   transition:
-    background-color 180ms ease,
-    color 180ms ease,
-    border-color 180ms ease;
+    background-color var(--motion-duration-fast) ease,
+    color var(--motion-duration-fast) ease,
+    border-color var(--motion-duration-fast) ease;
 }
 
 .action-link svg,
 .footer-cta svg,
 .text-link svg {
   flex: 0 0 auto;
-  transition: transform 180ms ease;
+  transition: transform var(--motion-duration-fast) ease;
 }
 
 .action-link--primary {
@@ -493,7 +585,7 @@ button {
 .hero-visual__scene {
   position: absolute;
   inset: 0;
-  transition: opacity 800ms ease;
+  transition: opacity var(--motion-duration-slow) ease;
 }
 
 .hero-visual__fallback {
@@ -637,8 +729,8 @@ button {
   letter-spacing: 0.035em;
   text-transform: uppercase;
   transition:
-    color 180ms ease,
-    border-color 180ms ease;
+    color var(--motion-duration-fast) ease,
+    border-color var(--motion-duration-fast) ease;
 }
 
 .text-link svg {
@@ -986,11 +1078,11 @@ button {
   border-radius: 50%;
   transform: translate(-50%, -50%);
   transition:
-    width 200ms ease,
-    height 200ms ease,
-    border-color 200ms ease,
-    background-color 200ms ease,
-    opacity 200ms ease;
+    width var(--motion-duration-hover) ease,
+    height var(--motion-duration-hover) ease,
+    border-color var(--motion-duration-hover) ease,
+    background-color var(--motion-duration-hover) ease,
+    opacity var(--motion-duration-hover) ease;
 }
 
 .custom-cursor__dot {
@@ -1232,6 +1324,23 @@ button {
   }
 }
 
+.home-story {
+  position: relative;
+}
+
+.home-scroll-progress {
+  position: fixed;
+  z-index: 21;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 2px;
+  background: var(--color-lime);
+  pointer-events: none;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
 .home-work-section {
   padding-top: clamp(5rem, 9vw, 8rem);
   padding-bottom: clamp(5.5rem, 10vw, 9rem);
@@ -1242,6 +1351,21 @@ button {
   background:
     radial-gradient(ellipse at 86% 4%, rgb(196 255 59 / 4%), transparent 28rem),
     var(--color-graphite);
+}
+
+.home-work-section--professional {
+  position: relative;
+}
+
+.work-threshold {
+  position: absolute;
+  top: -1px;
+  left: var(--page-gutter);
+  width: clamp(5rem, 11vw, 11rem);
+  height: 1px;
+  background: var(--color-lime);
+  transform: scaleX(0.35);
+  transform-origin: left center;
 }
 
 .home-section-heading {
@@ -1309,36 +1433,48 @@ button {
 }
 
 .project-grid--home-independent {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .project-card {
   --project-wash: rgb(196 255 59 / 7%);
+  position: relative;
   min-width: 0;
-  padding: clamp(0.75rem, 1.5vw, 1.25rem);
+  padding: clamp(1rem, 2vw, 1.5rem);
+  border-top: 1px solid var(--color-line);
   background: var(--color-obsidian);
+  transition: background-color var(--motion-duration-normal) ease;
+}
+
+.project-card:hover {
+  background-color: #0c100d;
 }
 
 .home-work-section--independent .project-card {
   background: #111512;
 }
 
+.home-work-section--independent .project-card:hover {
+  background-color: #141a15;
+}
+
 .project-card--featured {
-  grid-column: span 2;
-  display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(18rem, 0.88fr);
-  gap: clamp(1.25rem, 3vw, 2.75rem);
-  padding: clamp(1rem, 2vw, 1.6rem);
+  grid-column: 1 / -1;
+  padding: clamp(1.25rem, 2.5vw, 2rem);
+  border-top-color: rgb(196 255 59 / 42%);
 }
 
 .project-card__main {
   display: block;
   min-width: 0;
+  color: inherit;
 }
 
 .project-card__main:focus-visible {
   position: relative;
   z-index: 1;
+  outline: 2px solid var(--color-lime);
+  outline-offset: 6px;
 }
 
 .project-artwork {
@@ -1360,6 +1496,7 @@ button {
   max-width: 100%;
   min-height: 0;
   place-items: stretch;
+  isolation: isolate;
   background: #0d100e;
 }
 
@@ -1370,6 +1507,12 @@ button {
   min-width: 0;
   min-height: 0;
   object-fit: contain;
+  transition: transform var(--motion-duration-featured) var(--motion-ease-standard);
+}
+
+.project-card__main:hover .project-artwork__image,
+.project-card__main:focus-visible .project-artwork__image {
+  transform: scale(1.025);
 }
 
 .project-artwork--1 {
@@ -1427,7 +1570,7 @@ button {
   max-height: 84%;
   overflow: visible;
   color: rgb(241 242 234 / 54%);
-  transition: transform 450ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  transition: transform var(--motion-duration-featured) cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 
 .project-card__main:hover .project-artwork__graphic {
@@ -1461,6 +1604,41 @@ button {
   padding: 1.2rem 0.25rem 0;
 }
 
+.project-card--featured .project-card__main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(15rem, 0.8fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4.5rem);
+}
+
+.project-card--featured .project-artwork--image {
+  min-height: clamp(16rem, 27vw, 29rem);
+}
+
+.project-card--featured .project-card__body {
+  padding: clamp(0.5rem, 2vw, 1.5rem) 0;
+}
+
+.project-card--featured .project-card__heading h3 {
+  font-size: clamp(2.2rem, 4.2vw, 4.25rem);
+}
+
+.project-card--featured .project-card__heading p {
+  font-size: 0.9rem;
+}
+
+.project-card--featured .project-card__contribution {
+  max-width: 33rem;
+}
+
+.project-card__number {
+  color: var(--color-lime);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+}
+
 .project-card__eyebrow {
   display: flex;
   flex-wrap: wrap;
@@ -1476,6 +1654,7 @@ button {
 
 .project-card__flag {
   color: var(--color-lime);
+  margin-left: auto;
 }
 
 .project-card__heading {
@@ -1513,8 +1692,8 @@ button {
   border-radius: 50%;
   color: var(--color-lime);
   transition:
-    transform 180ms ease,
-    border-color 180ms ease;
+    transform var(--motion-duration-fast) ease,
+    border-color var(--motion-duration-fast) ease;
 }
 
 .project-card__main:hover .project-card__arrow {
@@ -1570,7 +1749,15 @@ button {
   gap: 0.28rem;
   color: var(--color-warm-white);
   font-size: 0.62rem;
-  transition: color 160ms ease;
+  transition:
+    color var(--motion-duration-instant) ease,
+    background-color var(--motion-duration-instant) ease;
+}
+
+.project-card__links a:focus-visible {
+  outline: 2px solid var(--color-lime);
+  outline-offset: 4px;
+  transition: color var(--motion-duration-instant) ease;
 }
 
 .project-card__links a:hover {
@@ -1581,6 +1768,15 @@ button {
   color: var(--color-lime);
 }
 
+.project-grid--editorial {
+  gap: clamp(1rem, 2vw, 1.75rem);
+  background: transparent;
+}
+
+.project-grid--editorial .project-card:not(.project-card--featured) {
+  border-top-color: rgb(241 242 234 / 22%);
+}
+
 .work-page {
   padding-bottom: clamp(6rem, 11vw, 10rem);
 }
@@ -1588,6 +1784,16 @@ button {
 .work-page__hero {
   padding-top: clamp(6rem, 12vw, 10.5rem);
   padding-bottom: clamp(5rem, 8vw, 7rem);
+  position: relative;
+}
+
+.work-page__hero::after {
+  display: block;
+  width: min(100%, 54rem);
+  height: 1px;
+  margin-top: clamp(3rem, 6vw, 5.5rem);
+  background: linear-gradient(90deg, var(--color-lime), var(--color-line) 45%, transparent);
+  content: "";
 }
 
 .work-page__hero .editorial-page__eyebrow {
@@ -1616,8 +1822,8 @@ button {
   letter-spacing: 0.045em;
   text-transform: uppercase;
   transition:
-    color 180ms ease,
-    border-color 180ms ease;
+    color var(--motion-duration-fast) ease,
+    border-color var(--motion-duration-fast) ease;
 }
 
 .work-page__jump-links a:hover {
@@ -1637,11 +1843,17 @@ button {
 }
 
 .work-section--independent {
-  padding-right: clamp(1rem, 3vw, 2rem);
-  padding-left: clamp(1rem, 3vw, 2rem);
+  width: 100%;
+  padding: clamp(3.75rem, 7vw, 6.5rem) clamp(1rem, 3vw, 2rem)
+    clamp(4.5rem, 8vw, 7rem);
+  border-top: 1px solid rgb(196 255 59 / 28%);
   background:
     radial-gradient(ellipse at 88% 0, rgb(196 255 59 / 4%), transparent 32rem),
     #101411;
+}
+
+.work-section--independent .project-grid--independent {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .work-section__heading {
@@ -1687,7 +1899,7 @@ button {
   font-size: 0.7rem;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  transition: color 160ms ease;
+  transition: color var(--motion-duration-instant) ease;
 }
 
 .project-detail__back:hover {
@@ -1823,9 +2035,13 @@ button {
 }
 
 .capabilities-section {
+  position: relative;
   padding-top: clamp(5.5rem, 10vw, 9rem);
   padding-bottom: clamp(5.5rem, 10vw, 9rem);
   border-top: 1px solid var(--color-line);
+  background:
+    radial-gradient(ellipse at 10% 12%, rgb(196 255 59 / 3%), transparent 32rem),
+    var(--color-obsidian);
 }
 
 .capabilities-section__inner {
@@ -2099,12 +2315,12 @@ button {
 
 @media (width <= 900px) {
   .project-grid--independent,
-  .project-grid--home-independent {
+  .work-section--independent .project-grid--independent {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .project-card--featured {
-    grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.85fr);
+  .project-card--featured .project-card__main {
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .project-card__meta {
@@ -2128,7 +2344,19 @@ button {
 
   .project-card--featured {
     grid-column: auto;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-card--featured .project-card__main {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .project-card--featured .project-artwork--image {
+    min-height: 0;
+  }
+
+  .project-card--featured .project-card__body {
+    padding-top: 1.2rem;
   }
 
   .project-artwork {
@@ -2239,8 +2467,51 @@ button {
   }
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .project-card__main:hover .project-artwork__image {
+    transform: scale(1.025);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .home-scroll-progress {
+    display: none;
+  }
+
+  .home-story .intro-section__label,
+  .home-story .intro-section__title,
+  .home-story .intro-section__aside,
+  .home-story .capabilities-section__heading h2,
+  .home-story .capability-list__row,
+  .home-story .playground-section__heading,
+  .home-story .playground__controls {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  .home-story .playground__waveform {
+    clip-path: none !important;
+  }
+
+  .home-story .work-threshold {
+    transform: scaleX(0.35) !important;
+  }
+
+  .project-card,
+  .project-card__main,
+  .project-artwork__image {
+    opacity: 1 !important;
+    transform: none !important;
+    visibility: visible !important;
+  }
+
+  .project-artwork--image {
+    clip-path: none !important;
+  }
+
   .project-artwork__graphic,
+  .project-artwork__image,
   .project-card__arrow,
   .project-card__links a,
   .work-page__jump-links a {

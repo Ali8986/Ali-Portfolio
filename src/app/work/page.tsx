@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ArrowDownRight } from "lucide-react";
 import Link from "next/link";
 import { ProjectCard } from "@/components/work/project-card";
+import { ProjectGrid } from "@/components/work/project-grid";
 import {
   independentProjects,
   professionalProjects,
@@ -66,16 +67,17 @@ export default function WorkPage() {
           </div>
         </div>
 
-        <div className="project-grid project-grid--professional">
+        <ProjectGrid className="project-grid project-grid--editorial project-grid--professional">
           {professionalProjects.map((project, index) => (
             <ProjectCard
               featured={index === 0}
+              columns={2}
               index={index}
               key={project.slug}
               project={project}
             />
           ))}
-        </div>
+        </ProjectGrid>
       </section>
 
       <section
@@ -99,15 +101,16 @@ export default function WorkPage() {
           </div>
         </div>
 
-        <div className="project-grid project-grid--independent">
+        <ProjectGrid className="project-grid project-grid--editorial project-grid--independent">
           {independentProjects.map((project, index) => (
             <ProjectCard
               index={professionalProjects.length + index}
+              columns={3}
               key={project.slug}
               project={project}
             />
           ))}
-        </div>
+        </ProjectGrid>
       </section>
     </main>
   );

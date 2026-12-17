@@ -1,8 +1,7 @@
 "use client";
 
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useEffect, useRef, type ReactNode } from "react";
+import { createScrollReveal } from "@/lib/motion/gsap";
 
 type ScrollRevealProps = {
   children: ReactNode;
@@ -14,32 +13,11 @@ export function ScrollReveal({ children, className }: ScrollRevealProps) {
 
   useEffect(() => {
     const element = elementRef.current;
-    const prefersReducedMotion = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+    if (!element) return;
 
-    if (!element || prefersReducedMotion) return;
+    const context = createScrollReveal(element);
 
-    gsap.registerPlugin(ScrollTrigger);
-    const context = gsap.context(() => {
-      gsap.fromTo(
-        element,
-        { autoAlpha: 0, y: 22 },
-        {
-          autoAlpha: 1,
-          duration: 0.8,
-          ease: "power3.out",
-          scrollTrigger: {
-            once: true,
-            start: "top 88%",
-            trigger: element,
-          },
-          y: 0,
-        },
-      );
-    }, element);
-
-    return () => context.revert();
+    return () => context?.revert();
   }, []);
 
   return (
